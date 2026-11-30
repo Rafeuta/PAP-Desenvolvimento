@@ -28,6 +28,7 @@ if (typeof emailjs !== 'undefined') {
 let currentUser = null;
 let listaContactos = [];
 let objetoEditando = null; // Guarda o ID do objeto em edição
+let fotografiaSelecionada = null;
 
 // Variável global para guardar o objeto atual que está a ser enviado
 let objetoParaEnviar = null;
@@ -127,7 +128,7 @@ if (formObjeto) {
         const titulo = document.getElementById('titulo').value.trim();
         const categoria = document.getElementById('categoria').value;
         const sala = document.getElementById('sala').value.trim();
-        const fotoFile = document.getElementById('foto').files[0];
+        const fotoFile = fotografiaSelecionada;
         let uploadedPath = null;
 
         try {
@@ -196,39 +197,53 @@ if (formObjeto) {
 }
 
 function resetImagePreview() {
+    fotografiaSelecionada = null;
+    const inputGaleria = document.getElementById('foto');
+    const inputCamera = document.getElementById('foto-camera');
+    if (inputGaleria) inputGaleria.value = '';
+    if (inputCamera) inputCamera.value = '';
+
     const previewDiv = document.getElementById('image-preview');
     const placeholderDiv = document.getElementById('upload-placeholder');
     const fileInfo = document.getElementById('file-size-info');
-    
+    const previewImg = document.getElementById('preview-img');
+
+    if (previewImg) previewImg.removeAttribute('src');
     if (previewDiv) previewDiv.classList.add('hidden');
     if (placeholderDiv) placeholderDiv.classList.remove('hidden');
     if (fileInfo) fileInfo.classList.add('hidden');
 }
 
-const inputFoto = document.getElementById('foto');
-if (inputFoto) {
-    inputFoto.addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const previewImg = document.getElementById('preview-img');
-                const previewDiv = document.getElementById('image-preview');
-                const placeholderDiv = document.getElementById('upload-placeholder');
-                const fileInfo = document.getElementById('file-size-info');
-                const fileSizeText = document.getElementById('file-size-text');
+function apresentarFotografia(file) {
+    if (!file) return;
+    fotografiaSelecionada = file;
 
-                if (previewImg) previewImg.src = e.target.result;
-                if (previewDiv) previewDiv.classList.remove('hidden');
-                if (placeholderDiv) placeholderDiv.classList.add('hidden');
-                
-                if (fileSizeText) fileSizeText.textContent = (file.size / (1024 * 1024)).toFixed(2);
-                if (fileInfo) fileInfo.classList.remove('hidden');
-            }
-            reader.readAsDataURL(file);
-        }
-    });
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        const previewImg = document.getElementById('preview-img');
+        const previewDiv = document.getElementById('image-preview');
+        const placeholderDiv = document.getElementById('upload-placeholder');
+        const fileInfo = document.getElementById('file-size-info');
+        const fileSizeText = document.getElementById('file-size-text');
+
+        if (previewImg) previewImg.src = event.target.result;
+        if (previewDiv) previewDiv.classList.remove('hidden');
+        if (placeholderDiv) placeholderDiv.classList.add('hidden');
+        if (fileSizeText) fileSizeText.textContent = (file.size / (1024 * 1024)).toFixed(2);
+        if (fileInfo) fileInfo.classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
 }
+
+['foto', 'foto-camera'].forEach(inputId => {
+    const input = document.getElementById(inputId);
+    if (input) {
+        input.addEventListener('change', event => {
+            const file = event.target.files && event.target.files[0];
+            if (file) apresentarFotografia(file);
+        });
+    }
+});
 
 // ==========================================
 // 7. TABELA DE OBJETOS
