@@ -313,6 +313,9 @@ async function prepararEdicao(id) {
     if (!obj) return;
 
     objetoEditando = obj;
+    fotografiaSelecionada = null;
+    document.getElementById('foto').value = '';
+    document.getElementById('foto-camera').value = '';
     document.getElementById('titulo').value = obj.titulo;
     document.getElementById('categoria').value = obj.categoria;
     document.getElementById('sala').value = obj.sala;
