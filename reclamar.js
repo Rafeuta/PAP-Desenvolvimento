@@ -163,17 +163,16 @@ if (formReclamacao) {
 
             await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
                 to_email: EMAIL_SECRETARIA,
-                nome_destinatario: 'Secretaria ETPC',
-                assunto_email: `RECLAMAÇÃO: ${objetoAtual.titulo}`,
+                name: 'Secretaria ETPC',
+                assunto: `RECLAMAÇÃO: ${objetoAtual.titulo}`,
                 titulo_objeto: objetoAtual.titulo,
                 // URL pública da fotografia para o modelo de email do EmailJS
                 foto_objeto: objetoAtual.foto_url || '',
+                mensagem: `Foi recebida uma nova reclamação de ${nome} (Turma: ${turma}). Consulta os detalhes abaixo.`,
+                aviso_final: `Contacto do aluno: ${email}. Justificação: ${justificacao}`,
                 categoria: objetoAtual.categoria,
                 localizacao: objetoAtual.sala,
-                estado: `Reclamado por ${nome}`,
-                justificacao: justificacao,
-                mensagem_introducao: `O aluno ${nome} (Turma: ${turma}) submeteu uma reclamação de posse deste objeto.`,
-                mensagem_final: `Contacto do aluno para resposta: ${email}`
+                estado: 'Pendente'
             });
 
             // -----------------------------------------
