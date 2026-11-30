@@ -468,11 +468,12 @@ async function confirmarEnvioEmails() {
                     name: dest.nome,
                     assunto: 'Objeto Encontrado: ' + obj.titulo,
                     mensagem: 'Informamos que foi encontrado um objeto nas instalações da escola.',
+                    aviso_final: 'Se reconhecer este objeto como sendo seu, dirija-se à secretaria da ETPC com o seu cartão de aluno para efetuar o levantamento.',
                     titulo_objeto: obj.titulo,
                     categoria: obj.categoria,
                     localizacao: obj.sala,
                     estado: obj.estado,
-                    foto_url: obj.foto_url || ''
+                    foto_objeto: obj.foto_url || ''
                 };
                 await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
                 sucessos++;
