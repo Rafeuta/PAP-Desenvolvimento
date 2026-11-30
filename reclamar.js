@@ -166,6 +166,8 @@ if (formReclamacao) {
                 nome_destinatario: 'Secretaria ETPC',
                 assunto_email: `RECLAMAÇÃO: ${objetoAtual.titulo}`,
                 titulo_objeto: objetoAtual.titulo,
+                // URL pública da fotografia para o modelo de email do EmailJS
+                foto_objeto: objetoAtual.foto_url || '',
                 categoria: objetoAtual.categoria,
                 localizacao: objetoAtual.sala,
                 estado: `Reclamado por ${nome}`,
