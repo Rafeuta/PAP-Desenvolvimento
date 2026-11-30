@@ -34,3 +34,38 @@ button:disabled{cursor:not-allowed;opacity:.65}
 @media(max-width:900px){.fit-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.fit-stat-grid{gap:.65rem}.fit-stat{padding:.9rem}.fit-stat-value{font-size:1.5rem}.fit-toolbar{padding:.85rem 1rem}.fit-toolbar input,.fit-toolbar select{width:100%;min-width:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Navegação lateral renovada — administração e secretaria */
+.sidebar{
+  width:270px; flex:0 0 270px; min-height:100vh; height:100vh; position:sticky; top:0;
+  overflow:hidden; background:linear-gradient(180deg,#0b1b3d 0%,#10264e 100%)!important;
+  box-shadow:10px 0 34px rgba(11,27,61,.12); border-right:1px solid rgba(255,255,255,.07);
+}
+.sidebar-brand{padding:26px 22px 22px!important;border-bottom:1px solid rgba(255,255,255,.10)!important}
+.sidebar-brand img{height:42px!important;max-width:160px;object-fit:contain;object-position:left center}
+.sidebar-brand p{display:flex;align-items:center;gap:8px;margin-top:18px!important;font-size:10px!important;letter-spacing:.16em!important;color:#f6b36d!important}
+.sidebar-brand p:before{content:"";width:7px;height:7px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.13)}
+.sidebar nav{padding:22px 14px!important;display:flex;flex-direction:column;gap:6px!important}
+.sidebar nav:before{content:"MENU PRINCIPAL";padding:0 12px 9px;color:#8192b2;font-size:9px;font-weight:800;letter-spacing:.16em}
+.sidebar nav a{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 13px!important;border:1px solid transparent;border-radius:12px!important;color:#c5d0e3!important;font-size:13px!important;font-weight:600!important;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.sidebar nav a:hover{background:rgba(255,255,255,.075)!important;color:#fff!important;border-color:rgba(255,255,255,.07)}
+.sidebar nav a.active{background:linear-gradient(90deg,rgba(230,126,34,.22),rgba(255,255,255,.075))!important;color:#fff!important;border-color:rgba(246,179,109,.22);box-shadow:inset 3px 0 #f59e0b}
+.sidebar nav a .fit-nav-icon{width:19px;height:19px;display:grid;place-items:center;flex:0 0 19px;color:#9eb2d3}
+.sidebar nav a.active .fit-nav-icon{color:#ffc078}
+.sidebar nav a .fit-nav-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar nav a[href="index.html"]{margin-top:16px;border-top:1px solid rgba(255,255,255,.09);border-radius:0!important;padding-top:16px!important}
+.sidebar nav a[href="index.html"]:hover{border-radius:10px!important}
+.sidebar-logout{padding:15px 14px 20px!important;border-top:1px solid rgba(255,255,255,.10)!important;background:rgba(3,12,31,.18)}
+.sidebar-logout button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:0 13px!important;border:1px solid rgba(248,113,113,.12);border-radius:11px!important;color:#fecaca!important;font-size:12px!important;font-weight:700!important;transition:background .18s ease}
+.sidebar-logout button:hover{background:rgba(239,68,68,.12)!important}
+.sidebar-logout button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+@media(max-width:768px){
+ .sidebar{position:fixed;left:-290px;top:0;width:280px;height:100dvh;min-height:100dvh;z-index:60;transition:left .26s cubic-bezier(.2,.8,.2,1);box-shadow:18px 0 48px rgba(2,8,23,.28)}
+ .sidebar.open{left:0}
+ .sidebar-brand{padding:25px 22px 20px!important}
+ .sidebar nav{overflow-y:auto;overscroll-behavior:contain}
+ .sidebar-logout{margin-top:auto}
+ .sidebar-overlay{z-index:55!important;backdrop-filter:blur(2px)}
+}
+@media(min-width:769px){.sidebar{left:0}}
