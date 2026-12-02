@@ -40,10 +40,15 @@ function mostrarNotificacao(titulo, mensagem, tipo = 'sucesso') {
     toast.id = 'toast-notification';
     const cor = tipo === 'sucesso' ? 'bg-green-600' : 'bg-red-600';
     toast.className = `fixed bottom-6 right-6 ${cor} text-white px-6 py-4 rounded-xl shadow-2xl z-[100] max-w-sm transform transition-all duration-300`;
-    toast.innerHTML = `
-        <p class="font-bold text-sm">${titulo}</p>
-        <p class="text-xs opacity-90 mt-0.5">${mensagem}</p>
-    `;
+    const tituloEl = document.createElement('p');
+    tituloEl.className = 'font-bold text-sm';
+    tituloEl.textContent = String(titulo ?? '');
+
+    const mensagemEl = document.createElement('p');
+    mensagemEl.className = 'text-xs opacity-90 mt-0.5';
+    mensagemEl.textContent = String(mensagem ?? '');
+
+    toast.append(tituloEl, mensagemEl);
     document.body.appendChild(toast);
 
     setTimeout(() => {
