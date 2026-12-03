@@ -43,7 +43,7 @@ button:disabled{cursor:not-allowed;opacity:.65}
   box-shadow:10px 0 34px rgba(11,27,61,.12); border-right:1px solid rgba(255,255,255,.07);
 }
 .sidebar-brand{padding:26px 22px 22px!important;border-bottom:1px solid rgba(255,255,255,.10)!important}
-.sidebar-brand img{height:42px!important;max-width:160px;object-fit:contain;object-position:left center}
+.sidebar-brand img{height:56px!important;max-width:190px;object-fit:contain;object-position:left center}
 .sidebar-brand p{display:flex;align-items:center;gap:8px;margin-top:18px!important;font-size:10px!important;letter-spacing:.16em!important;color:#f6b36d!important}
 .sidebar-brand p:before{content:"";width:7px;height:7px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.13)}
 .sidebar nav{padding:22px 14px!important;display:flex;flex-direction:column;gap:6px!important}
